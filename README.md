@@ -5,21 +5,21 @@
 [![Platform](https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Type `hq` inside Google Antigravity (Gemini) to bring your real local Claude Code into the exact same chat — read-only, tamper-proof receipts, zero fake roleplay.**
+**Type `hq` inside Google Antigravity (Gemini) to bring your real local Claude Code into the same chat. Read-only, verified receipts, zero fake roleplay.**
 
 ---
 
-## Why This Exists
+## Why I Built This
 
-When you ask a single AI for a "second opinion," it agrees with itself or roleplays another model from memory. When you copy-paste between two apps, you lose all workspace context.
+When you ask a single AI for a second opinion, it usually agrees with itself or pretends to act like another model. When you copy-paste into another app, you lose all your workspace context.
 
-**Antigravity × Claude** connects **Google Antigravity (Gemini)** directly to your local **Claude Code** so both frontier models inspect the same workspace and debate high-stakes decisions inside one conversation.
+**Antigravity × Claude** connects **Google Antigravity (Gemini)** directly to your local **Claude Code** so both models can read the same files and give independent answers inside one conversation.
 
-### What It Unlocks
-* **Real Dual-Brain Debate (Zero Roleplay):** Gemini invokes your real local Claude binary and prints Claude's verbatim, unedited response alongside its own view.
-* **Tamper-Proof Receipts:** Every call saves Claude's untouched raw JSON envelope + SHA-256 prompt hash on disk — verify any reply anytime with `python hq_call.py --verify latest`.
-* **Single-Writer Safety:** Claude is strictly locked to `Read, Grep, Glob` (zero `Bash`, `Edit`, or `Write`) so two AIs can never corrupt your code or fire duplicate API calls.
-* **Persistent Multi-Turn `hq` Mode:** Say `hq` once to enter Dual-Brain mode (Claude remembers follow-ups via `--resume`); say `end hq` anytime to return to Gemini-only mode.
+### What It Does
+* **Real Dual-Brain Answers:** Gemini calls your actual local Claude CLI and shows Claude's unedited response next to its own.
+* **Verified Receipts:** Every call saves Claude's untouched raw JSON output and a SHA-256 prompt hash on disk. Run `python hq_call.py --verify latest` anytime to check nothing was faked.
+* **Safe Read-Only Mode:** Claude only gets `Read`, `Grep`, and `Glob` (no `Bash`, `Edit`, or `Write`), so two AIs never overwrite each other's files or trigger duplicate actions.
+* **Easy Session Control:** Type `hq` once to start (Claude remembers follow-ups via `--resume`). Type `end hq` anytime to go back to Gemini only.
 
 ---
 
@@ -37,19 +37,19 @@ flowchart LR
 
 ---
 
-## Prerequisites
+## What You Need
 
 1. **Google Antigravity IDE** (Gemini).
-2. **Claude Code inside Antigravity IDE** — install the **Claude Code extension** in Antigravity IDE and sign in with your Claude account (`hq_call.py` automatically finds the extension's bundled native binary on Windows, macOS, and Linux!).
-   * *Alternatively*, standalone **Claude Code CLI** (`npm install -g @anthropic-ai/claude-code`) signed in on your machine also works automatically.
-3. **Python 3.8+** (no `pip install` needed — 100% standard library).
+2. **Claude Code inside Antigravity IDE:** Install the **Claude Code extension** in Antigravity IDE and sign in with your Claude account (`hq_call.py` finds the extension's native binary automatically on Windows, macOS, and Linux).
+   * Standalone **Claude Code CLI** (`npm install -g @anthropic-ai/claude-code`) also works out of the box.
+3. **Python 3.8+** (standard library only, no `pip install` needed).
 
 ---
 
 ## Quick Start
 
-### Option 1: 1-Prompt AI Auto-Setup (Easiest)
-Open Google Antigravity and paste this exact prompt — your AI will install and wire everything for you automatically:
+### Option 1: Let Your AI Set It Up (1 Prompt)
+Open Google Antigravity and paste this prompt. Your AI will install and wire everything for you:
 
 ```text
 Clone https://github.com/Strimer95/antigravity-x-claude into ~/.antigravity-x-claude,
@@ -63,15 +63,15 @@ using the exact path to hq_call.py on my machine.
    ```bash
    git clone https://github.com/Strimer95/antigravity-x-claude.git ~/.antigravity-x-claude
    ```
-2. **Smoke-test Claude detection:**
+2. **Test Claude detection:**
    ```bash
    python ~/.antigravity-x-claude/hq_call.py --fresh "Reply in one line: Dual-Brain HQ is live."
    ```
-3. **Wire the global `hq` rule:** Copy [`examples/GEMINI_RULE.md`](examples/GEMINI_RULE.md) into your global `~/.gemini/GEMINI.md` (replace `<PATH_TO_HQ_CALL>` with your local path).
+3. **Add the `hq` rule:** Copy [`examples/GEMINI_RULE.md`](examples/GEMINI_RULE.md) into `~/.gemini/GEMINI.md` and replace `<PATH_TO_HQ_CALL>` with your local path.
 
 ---
 
-## Example Live Output
+## Example Output
 
 When you type `hq should we refactor auth before launch?` in Antigravity, you get:
 
@@ -90,8 +90,8 @@ raw_receipt_file: ~/.antigravity-x-claude/logs/receipts/hq_20261213_100000_a1b2c
 Don't refactor auth 48 hours before launch. Token refresh works and test coverage is green...
 
 ---
-Gemini (Builder Perspective):
-Agree on holding the full rewrite — let's only patch the null-cookie edge case in middleware.py...
+Gemini:
+Agree on holding the full rewrite. Let's only patch the null-cookie edge case in middleware.py...
 ```
 
 ---
@@ -100,13 +100,13 @@ Agree on holding the full rewrite — let's only patch the null-cookie edge case
 
 | Command | What It Does |
 | :--- | :--- |
-| `hq <your question>` | Starts/continues Dual-Brain mode with Claude + Gemini |
-| `end hq` | Runs `python hq_call.py --end` and returns to Gemini-only mode |
-| `--fresh` | Starts a brand-new Claude session (clears prior thread context) |
-| `--model opus` | Escalates a tough question to Claude Opus (`default: sonnet`) |
-| `--effort high` | Controls Claude reasoning effort (`low`, `medium`, `high`, `max`) |
-| `--add-dir <path>` | Grants Claude read-only access to an extra folder |
-| `--verify latest` | Cryptographically verifies the latest raw receipt wasn't altered |
+| `hq <your question>` | Starts or continues Dual-Brain mode with Claude + Gemini |
+| `end hq` | Runs `python hq_call.py --end` and switches back to Gemini only |
+| `--fresh` | Starts a new Claude session (clears prior thread context) |
+| `--model opus` | Switches to Claude Opus for tougher reviews (`default: sonnet`) |
+| `--effort high` | Sets Claude reasoning effort (`low`, `medium`, `high`, `max`) |
+| `--add-dir <path>` | Lets Claude read an extra folder |
+| `--verify latest` | Verifies the latest raw receipt matches what was printed |
 | `--status` | Prints current active/inactive HQ session JSON |
 
 ---
@@ -114,7 +114,7 @@ Agree on holding the full rewrite — let's only patch the null-cookie edge case
 ## Troubleshooting
 
 * **`Claude Code CLI not found`**: Make sure the **Claude Code extension** is installed in Antigravity IDE (or `claude` is on your PATH), or set `CLAUDE_BIN=/path/to/claude`.
-* **Claude auth / rate-limit error**: Open the Claude Code panel in Antigravity IDE (or run `claude` in a terminal) once to confirm you are signed in and within your usage window.
+* **Claude sign-in or limit error**: Open the Claude Code panel in Antigravity IDE (or run `claude` in a terminal) once to confirm you are signed in.
 
 ---
 
