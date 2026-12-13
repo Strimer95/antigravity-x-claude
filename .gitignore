@@ -1,0 +1,12 @@
+# Local runtime logs, receipts, and session state (never commit)
+logs/
+receipts/
+*.jsonl
+hq_session_state.json
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
